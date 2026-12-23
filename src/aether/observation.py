@@ -1,9 +1,9 @@
 """Data structures for recording observations of an environment."""
 
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from types import MappingProxyType
 from collections.abc import Mapping
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from types import MappingProxyType
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,7 +18,7 @@ class Observation:
     value: object
     source: str
     observed_at: datetime = field(
-        default_factory=lambda: datetime.now(timezone.utc)
+        default_factory=lambda: datetime.now(UTC)
     )
     metadata: Mapping[str, object] = field(default_factory=dict)
 

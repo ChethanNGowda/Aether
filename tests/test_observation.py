@@ -1,6 +1,6 @@
 """Tests for AETHER observation records."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -22,7 +22,7 @@ def test_observation_defaults_to_timezone_aware_utc() -> None:
 
 
 def test_observation_accepts_explicit_timestamp_and_metadata() -> None:
-    timestamp = datetime(2026, 12, 23, tzinfo=timezone.utc)
+    timestamp = datetime(2026, 12, 23, tzinfo=UTC)
     observation = Observation(
         value="door opened",
         source="event",
